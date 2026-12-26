@@ -1,0 +1,71 @@
+{
+ "block_equiv_max_err": 9.5367431640625e-07,
+ "params_complex": 96,
+ "params_real_block": 192,
+ "period_projection": {
+  "8->16": {
+   "unexplained_frac": 0.0,
+   "lcm_len": 16
+  },
+  "8->32": {
+   "unexplained_frac": 0.0,
+   "lcm_len": 32
+  },
+  "8->64": {
+   "unexplained_frac": 0.0,
+   "lcm_len": 64
+  },
+  "7->64": {
+   "unexplained_frac": 0.8499445604365158,
+   "lcm_len": 448
+  },
+  "7->120": {
+   "unexplained_frac": 0.8499445604365158,
+   "lcm_len": 840
+  },
+  "5->120": {
+   "unexplained_frac": 0.0,
+   "lcm_len": 120
+  },
+  "6->120": {
+   "unexplained_frac": 0.0,
+   "lcm_len": 120
+  },
+  "8->120": {
+   "unexplained_frac": 0.0,
+   "lcm_len": 120
+  },
+  "10->120": {
+   "unexplained_frac": 0.0,
+   "lcm_len": 120
+  },
+  "12->120": {
+   "unexplained_frac": 0.0,
+   "lcm_len": 120
+  }
+ },
+ "memory_equal_real_budget": {
+  "16": {
+   "real_d512": 1.0,
+   "cplx_d256": 1.0
+  },
+  "32": {
+   "real_d512": 0.9453125,
+   "cplx_d256": 0.9734375
+  },
+  "64": {
+   "real_d512": 0.67265625,
+   "cplx_d256": 0.66875
+  },
+  "128": {
+   "real_d512": 0.2765625,
+   "cplx_d256": 0.2953125
+  }
+ },
+ "phase_error_bound": {
+  "0.001": 392.6990816987241,
+  "0.002": 196.34954084936206,
+  "0.005": 78.53981633974483,
+  "0.01": 39.269908169872416
+ }
+}
