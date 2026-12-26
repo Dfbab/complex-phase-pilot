@@ -24,6 +24,7 @@
 | 7 | Qwen2.5-0.5B + LoRA 消融 | 原生 RoPE 已能 100% 外推；相位网格没有额外增益（负结果） |
 | 8 | 混合周期 P∈{5,6,7,8,10,12}（小 Transformer） | 扩大网格到 LCM=840 不提升；推断周期是瓶颈 |
 | 9 | Qwen2.5-0.5B 混合周期 | 原生 RoPE 150 步即 100%；相位网格训练更久仍不如（负结果） |
+| 10 | 告诉模型周期（period token） | Oracle 相位网格 L512 0.837 vs RoPE 0.500；周期推断是主要瓶颈 |
 
 数学上我们给出并数值校验了 4 条命题：
 
@@ -59,6 +60,7 @@ python exp6_mixed_period.py    # 实验 6
 python exp7_llm_phase.py --steps 150 --seeds 0,1 --save   # 实验 7（可用 MODEL_PATH 覆盖模型路径）
 python exp8_unknown_period.py  # 实验 8 混合周期（含7）
 python exp9_llm_mixed.py --steps 150 --seeds 0 --save  # 实验 9 Qwen 混合周期
+python exp10_oracle_period.py  # 实验 10 period token / Oracle 相位网格
 python math_verify.py          # 数学命题数值校验
 python plot_results.py && python plot_results2.py && python plot_results3.py && python plot_results4.py
 ```
