@@ -22,6 +22,8 @@
 | 5 | **相位网格 PE** | 网格周期含任务基频（周期 8）时，16 倍长度仍 0.995；周期不整除（7 vs 64）则失效 |
 | 6 | 混合周期 P∈{5,6,8,10,12} | 相位网格 120 优于 RoPE（0.687 vs 0.451），但可表示≠学得会 |
 | 7 | Qwen2.5-0.5B + LoRA 消融 | 原生 RoPE 已能 100% 外推；相位网格没有额外增益（负结果） |
+| 8 | 混合周期 P∈{5,6,7,8,10,12}（小 Transformer） | 扩大网格到 LCM=840 不提升；推断周期是瓶颈 |
+| 9 | Qwen2.5-0.5B 混合周期 | 原生 RoPE 150 步即 100%；相位网格训练更久仍不如（负结果） |
 
 数学上我们给出并数值校验了 4 条命题：
 
@@ -39,6 +41,7 @@
 | ![exp1-2](result.png) | 实验 1（周期外推）与实验 2（全息记忆容量） |
 | ![exp3-4](result2.png) | 实验 3（小 Transformer 位置编码）与实验 4（相位累加） |
 | ![exp5](result3.png) | 实验 5（相位网格 PE 与谐波条件） |
+| ![exp8-9](result4.png) | 追加实验 8/9（未知/混合周期，含周期 7） |
 
 ## 复现
 
@@ -54,8 +57,10 @@ python exp5_phase_improve.py   # 实验 5
 python exp5_grid_ext.py        # 实验 5 扩展 + 周期 7 对照
 python exp6_mixed_period.py    # 实验 6
 python exp7_llm_phase.py --steps 150 --seeds 0,1 --save   # 实验 7（可用 MODEL_PATH 覆盖模型路径）
+python exp8_unknown_period.py  # 实验 8 混合周期（含7）
+python exp9_llm_mixed.py --steps 150 --seeds 0 --save  # 实验 9 Qwen 混合周期
 python math_verify.py          # 数学命题数值校验
-python plot_results.py && python plot_results2.py && python plot_results3.py
+python plot_results.py && python plot_results2.py && python plot_results3.py && python plot_results4.py
 ```
 
 结果写入同目录的 `results.json` / `math_verify.json`，图表为 `result*.png`。
